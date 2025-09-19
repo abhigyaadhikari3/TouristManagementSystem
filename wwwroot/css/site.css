@@ -1,0 +1,163 @@
+/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Custom font */
+    background-color: #f8f9fa; /* Light grey background */
+}
+
+/* Custom Navbar Styling */
+.navbar {
+    background-color: #004d40 !important; /* Dark Teal background */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand, .navbar-nav .nav-link {
+    color: #e0f2f1 !important; /* Light accent color for text */
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+    .navbar-brand:hover, .navbar-nav .nav-link:hover {
+        color: #ffffff !important; /* Whiter on hover */
+    }
+
+/* Custom Buttons */
+.btn-primary {
+    color: #fff;
+    background-color: #00796b; /* Medium Teal for primary actions */
+    border-color: #00796b;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+    .btn-primary:hover {
+        background-color: #004d40; /* Darker Teal on hover */
+        border-color: #004d40;
+    }
+
+.btn-info {
+    background-color: #4db6ac; /* Lighter Teal for info/secondary actions */
+    border-color: #4db6ac;
+    color: #fff;
+}
+
+    .btn-info:hover {
+        background-color: #26a69a;
+        border-color: #26a69a;
+    }
+
+.btn-success {
+    background-color: #388e3c; /* Standard green for success, ensure good contrast */
+    border-color: #388e3c;
+    color: #fff;
+}
+
+    .btn-success:hover {
+        background-color: #2e7d32;
+        border-color: #2e7d32;
+    }
+
+/* Card styling for tours */
+.card {
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border: none; /* Remove default card border */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Subtle shadow */
+}
+
+    .card:hover {
+        transform: translateY(-5px); /* Lift effect on hover */
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15); /* Enhanced shadow on hover */
+    }
+
+.card-img-top {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+.card-title {
+    color: #004d40; /* Dark teal for titles */
+    font-weight: 600;
+}
+
+.card-footer {
+    background-color: #f0f4f4; /* Light background for footer */
+    border-top: 1px solid #e0e0e0;
+    color: #555;
+}
+
+/* General layout spacing */
+.container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #004d40; /* Consistent heading color */
+}
+
+.lead {
+    color: #34495e; /* Darker text for lead paragraphs */
+}
+
+.text-center h3 {
+    margin-top: 30px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #004d40; /* Underline for group details */
+    padding-bottom: 10px;
+    display: inline-block; /* to make border-bottom only as wide as text */
+}
+
+/* Validation Summary */
+.validation-summary-errors {
+    color: #dc3545; /* Bootstrap danger color */
+    font-weight: bold;
+}
+
+.field-validation-error {
+    color: #dc3545; /* Bootstrap danger color */
+    font-size: 0.875em;
+}
+
+.alert {
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}

@@ -1,0 +1,133 @@
+﻿@model IEnumerable<TourismManagementSystem.Models.Booking>
+@using TourismManagementSystem.Models 
+
+@{
+    ViewData["Title"] = "My Booking Reports";
+}
+
+<h1>My Booking Reports</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <p>No bookings have been made for your tours yet.</p>
+}
+else
+{
+    <h3>All Bookings for My Tours</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    Tour
+                </th>
+                <th>
+                    Tour Date
+                </th>
+                <th>
+                    Customer
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.NumberOfParticipants)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.TotalPrice)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.BookingDate)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Status)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.PaymentStatus)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <a asp-action="TourBookings" asp-route-tourId="@item.Tour.Id">@Html.DisplayFor(modelItem => item.Tour.Title)</a>
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TourDate.Date)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ApplicationUser.FirstName) @Html.DisplayFor(modelItem => item.ApplicationUser.LastName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NumberOfParticipants)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TotalPrice)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.BookingDate)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Status)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PaymentStatus)
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-controller="AgentBooking" asp-route-id="@item.Id">View Booking</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h3 class="mt-5">Summary by Tour</h3>
+    
+        var tourSummaries = Model.GroupBy(b => b.Tour)
+                                .Select(g => new
+                                {
+                                    Tour = g.Key,
+                                    TotalBookings = g.Count(),
+                                    TotalParticipants = g.Sum(b => b.NumberOfParticipants),
+                                    TotalRevenue = g.Sum(b => b.TotalPrice)
+                                })
+                                .OrderBy(s => s.Tour.Title);
+    
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Tour Title</th>
+                <th>Total Bookings</th>
+                <th>Total Participants</th>
+                <th>Total Revenue</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var summary in tourSummaries)
+            {
+                <tr>
+                    <td>@summary.Tour.Title</td>
+                    <td>@summary.TotalBookings</td>
+                    <td>@summary.TotalParticipants</td>
+                    <td>@summary.TotalRevenue.ToString("C")</td>
+                    <td>
+                        <a asp-action="TourBookings" asp-route-tourId="@summary.Tour.Id">View Detailed Report</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

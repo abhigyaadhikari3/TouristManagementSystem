@@ -1,0 +1,50 @@
+﻿@model TourismManagementSystem.Models.Booking
+
+@{
+    ViewData["Title"] = "Edit Booking";
+    var tourTitle = ViewData["TourTitle"] as string;
+    var tourDateValue = ViewData["TourDateValue"] as string;
+}
+
+<h1>Edit Booking</h1>
+
+<h4>For Tour: @tourTitle on @tourDateValue</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            @* These fields are managed by the system and are critical for the controller's logic,
+               but should not be directly editable by the user. Pass them as hidden. *@
+            <input type="hidden" asp-for="BookingDate" />
+            <input type="hidden" asp-for="TotalPrice" />
+            <input type="hidden" asp-for="Status" />
+            <input type="hidden" asp-for="PaymentStatus" />
+            <input type="hidden" asp-for="ApplicationUserId" />
+            <input type="hidden" asp-for="TourId" />
+            <input type="hidden" asp-for="TourDateId" />
+
+            <div class="form-group">
+                <label asp-for="NumberOfParticipants" class="control-label"></label>
+                <input asp-for="NumberOfParticipants" class="form-control" />
+                <span asp-validation-for="NumberOfParticipants" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Details" asp-route-id="@Model.Id">Back to Details</a> |
+    <a asp-action="Index">Back to My Bookings</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

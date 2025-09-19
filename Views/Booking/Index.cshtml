@@ -1,0 +1,96 @@
+﻿@model IEnumerable<TourismManagementSystem.Models.Booking>
+@using TourismManagementSystem.Models 
+
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<h1>My Bookings</h1>
+
+@* CRITICAL: Ensure TempData messages are displayed here *@
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <p>You have no bookings yet. Explore our <a asp-controller="PublicTour" asp-action="Index">available tours</a>!</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    Tour Title
+                </th>
+                <th>
+                    Tour Date
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.NumberOfParticipants)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.TotalPrice)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.BookingDate)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Status)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.PaymentStatus)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Tour.Title)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TourDate.Date)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NumberOfParticipants)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TotalPrice)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.BookingDate)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Status)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PaymentStatus)
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                        @* Only allow cancellation (delete) for pending/unpaid bookings for simplicity *@
+                        @if (item.Status == BookingStatus.Pending && item.PaymentStatus == PaymentStatus.Pending)
+                        {
+                            <a asp-action="Delete" asp-route-id="@item.Id">Cancel</a>
+                        }
+                        @* The Edit link is placed directly here for convenience for mutable fields *@
+                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

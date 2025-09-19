@@ -1,0 +1,57 @@
+﻿@model TourismManagementSystem.Models.Booking
+
+@{
+    ViewData["Title"] = "Create Booking";
+    var tourTitle = ViewData["TourTitle"] as string;
+    var tourDate = ViewData["TourDate"] as string;
+    var tourPrice = (decimal)ViewData["TourPrice"];
+    var remainingCapacity = (int)ViewData["RemainingCapacity"];
+}
+
+<h1>Create Booking</h1>
+
+<h4>For Tour: @tourTitle on @tourDate</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @* Hidden fields to pass TourId and TourDateId back to the controller *@
+            <input type="hidden" asp-for="TourId" />
+            <input type="hidden" asp-for="TourDateId" />
+
+            <div class="form-group">
+                <label class="control-label">Price per person</label>
+                <input class="form-control" value="@tourPrice.ToString("C")" readonly /> @* Display only *@
+            </div>
+            <div class="form-group">
+                <label class="control-label">Remaining Capacity</label>
+                <input class="form-control" value="@remainingCapacity" readonly /> @* Display only *@
+            </div>
+
+            <div class="form-group">
+                <label asp-for="NumberOfParticipants" class="control-label"></label>
+                <input asp-for="NumberOfParticipants" class="form-control" min="1" max="@remainingCapacity" />
+                <span asp-validation-for="NumberOfParticipants" class="text-danger"></span>
+            </div>
+
+            @* Removed: Input fields for ApplicationUserId, TourId, TourDateId - set in controller *@
+            @* Removed: Input fields for BookingDate, TotalPrice, Status, PaymentStatus - set in controller *@
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Confirm Booking" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-controller="PublicTour" asp-action="Details" asp-route-id="@Model.TourId">Back to Tour Details</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

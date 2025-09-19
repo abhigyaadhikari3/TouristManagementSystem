@@ -1,0 +1,51 @@
+﻿@model TourismManagementSystem.Models.TourDate
+
+@{
+    ViewData["Title"] = "Edit Tour Date";
+    var tourId = (int)ViewData["TourId"];
+    var tourTitle = ViewData["TourTitle"] as string;
+    var maxGroupSize = (int)ViewData["MaxGroupSize"];
+}
+
+<h1>Edit</h1>
+
+<h4>Tour Date for @tourTitle</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="TourId" /> @* Keep TourId hidden and unchanged *@
+            @* Removed: Input for TourId - handled by hidden field and controller *@
+            <div class="form-group">
+                <label asp-for="Date" class="control-label"></label>
+                <input asp-for="Date" type="date" class="form-control" />
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Capacity" class="control-label"></label>
+                <input asp-for="Capacity" class="form-control" min="0" max="@maxGroupSize" /> @* Min capacity can be 0 now *@
+                <span asp-validation-for="Capacity" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsAvailable" /> @Html.DisplayNameFor(model => model.IsAvailable)
+                </label>
+            </div>
+            <div class="form-group mt-3">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Index" asp-route-tourId="@tourId">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

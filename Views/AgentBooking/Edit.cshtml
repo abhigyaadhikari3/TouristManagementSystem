@@ -1,0 +1,70 @@
+﻿@model TourismManagementSystem.Models.Booking
+@using TourismManagementSystem.Models 
+
+@{
+    ViewData["Title"] = "Edit Booking Status";
+    
+    var bookingStatusOptions = ViewData["BookingStatusOptions"] as SelectList;
+    var paymentStatusOptions = ViewData["PaymentStatusOptions"] as SelectList;
+}
+
+<h1>Edit Booking Status</h1>
+
+<h4>Booking for @Model.Tour.Title by @Model.ApplicationUser.FirstName @Model.ApplicationUser.LastName</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            @* Display other booking details as read-only *@
+            <div class="form-group mb-3">
+                <label class="control-label">Customer Name</label>
+                <input class="form-control" value="@(Model.ApplicationUser.FirstName + " " + Model.ApplicationUser.LastName)" readonly />
+            </div>
+            <div class="form-group mb-3">
+                <label class="control-label">Tour Title</label>
+                <input class="form-control" value="@Model.Tour.Title" readonly />
+            </div>
+            <div class="form-group mb-3">
+                <label class="control-label">Tour Date</label>
+                <input class="form-control" value="@Model.TourDate.Date.ToShortDateString()" readonly />
+            </div>
+            <div class="form-group mb-3">
+                <label class="control-label">Number of Participants</label>
+                <input class="form-control" value="@Model.NumberOfParticipants" readonly />
+            </div>
+            <div class="form-group mb-3">
+                <label class="control-label">Total Price</label>
+                <input class="form-control" value="@Model.TotalPrice.ToString("C")" readonly />
+            </div>
+
+            @* Editable fields: Status and PaymentStatus *@
+            <div class="form-group mb-3">
+                <label asp-for="Status" class="control-label"></label>
+                <select asp-for="Status" asp-items="bookingStatusOptions" class="form-control"></select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="PaymentStatus" class="control-label"></label>
+                <select asp-for="PaymentStatus" asp-items="paymentStatusOptions" class="form-control"></select>
+                <span asp-validation-for="PaymentStatus" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Save Changes" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Details" asp-route-id="@Model.Id">Back to Booking Details</a> |
+    <a asp-action="Index">Back to Bookings List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
